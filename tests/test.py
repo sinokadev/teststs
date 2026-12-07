@@ -123,7 +123,7 @@ class TestTeststs(unittest.TestCase):
 
     def test_failed_stop_false_collects_all_failures(self):
         cases = (
-            (1, 1, 2),   # Pass
+            (2, 1, 2),   # Pass (2 / 1 == 2.0)
             (2, 2, 99),  # Failure 1 (value mismatch)
             (5, 0, 1),   # Failure 2 (exception raised)
         )
