@@ -31,7 +31,7 @@ def _run_test(case, func, eq):
     if not eq(result, expected): # Not Match Failed
         return False, args, expected, result, None
     
-    return True, None, None, None, None # OK!
+    return True, args, expected, result, None
 
 
 def teststs(
@@ -41,8 +41,7 @@ def teststs(
     log: bool = True,
     ok_log: bool = False,
     failed_stop: bool = True, 
-    eq: callable = 
-    lambda a, b: a == b
+    eq: callable = lambda a, b: a == b
 ):
     """
     Run multiple test cases and print results.
@@ -52,7 +51,7 @@ def teststs(
         func (callable): The function to test.
         detail (bool): If True, prints detailed info for failed tests.
         log (bool): If True, prints test results; if False, suppresses all output. Default is True.
-        ok_log (bool): If True, prints success test. Defualt is False.
+        ok_log (bool): If True, prints success test. Default is False.
         failed_stop (bool): If True, stops after the first failed test.
         eq (callable): Comparison function for results. Default is equality (a == b).
 
@@ -67,7 +66,7 @@ def teststs(
         ok, args, expected, result, error = _run_test(case, func, eq) # Single Test
 
         if ok:
-            if ok_log:
+            if log and ok_log:
                 print("Test success:", args, result)
             continue
 
@@ -92,7 +91,7 @@ def teststs(
         if failed_stop:
             return faileds
     
-    if not faileds:
+    if not faileds and log:
         print("OK!")
     
     return faileds
